@@ -211,7 +211,7 @@ If you use this code, please cite the paper:
 ```bibtex
 @misc{song2026understandingrollouterrorgraph,
   title         = {Understanding Rollout Error in Graph World Models},
-  author        = {Anonymous Authors},
+  author        = {Xinyuan Song},
   year          = {2026},
   eprint        = {2606.27780},
   archivePrefix = {arXiv},
