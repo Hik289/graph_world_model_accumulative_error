@@ -41,7 +41,7 @@ operator for dynamic-edge rollouts, and proposes **Error-Aware GWM**, which
 combines spectral regularization, rollout consistency, and critical-node
 weighting.
 
-![Framework Overview](figures/fig_main.png)
+[![Framework Overview](figures/fig_main.png)](figures/fig_main.pdf)
 
 ---
 
