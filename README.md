@@ -5,13 +5,12 @@
 </p>
 
 <p align="center">
-  <a href="https://arxiv.org/abs/2606.27780"><img src="https://img.shields.io/badge/arXiv-2606.27780-b31b1b.svg" alt="arXiv"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-green.svg" alt="MIT license"></a>
   <a href="requirements.txt"><img src="https://img.shields.io/badge/Python-3.11%2B-3776AB.svg" alt="Python 3.11+"></a>
 </p>
 
 <p align="center">
-  <strong>Official implementation for "Understanding Rollout Error in Graph World Models."</strong>
+  <strong>Anonymous review version of "Understanding Rollout Error in Graph World Models."</strong>
 </p>
 
 ---
@@ -89,10 +88,10 @@ Error-Aware GWM stabilizes long-horizon prediction.
 
 ## Installation
 
-```bash
-git clone git@github.com:Hik289/graph_world_model_accumulative_error.git
-cd graph_world_model_accumulative_error
+Download this review branch as a ZIP archive, extract it, and run the following
+commands from the extracted repository directory:
 
+```bash
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
@@ -206,19 +205,7 @@ Reproduction notes are in [docs/ARTIFACT.md](docs/ARTIFACT.md): environment file
 
 ## Citation
 
-If you use this code, please cite the paper:
-
-```bibtex
-@misc{song2026understandingrollouterrorgraph,
-  title         = {Understanding Rollout Error in Graph World Models},
-  author        = {Xinyuan Song},
-  year          = {2026},
-  eprint        = {2606.27780},
-  archivePrefix = {arXiv},
-  primaryClass  = {cs.AI},
-  url           = {https://arxiv.org/abs/2606.27780}
-}
-```
+Citation metadata is withheld for anonymous review.
 
 ## License
 

@@ -1,10 +1,6 @@
 cff-version: 1.2.0
-message: If you use this repository, please cite it using the metadata below.
+message: Identifying citation metadata is withheld for anonymous review.
 title: Understanding Rollout Error in Graph World Models
 type: software
 authors:
-- given-names: Xinyuan
-  family-names: Song
-- given-names: Zekun
-  family-names: Cai
-repository-code: https://github.com/Hik289/graph_world_model_accumulative_error
+- name: Anonymous Authors
