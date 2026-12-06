@@ -1,3 +1,5 @@
+<div align="center">
+
 <h1 align="center">Understanding Rollout Error in Graph World Models</h1>
 
 <p align="center">
@@ -14,19 +16,27 @@
   <strong>Official implementation for "Understanding Rollout Error in Graph World Models."</strong>
 </p>
 
----
+<p align="center">
+  <a href="#-overview"><b>Overview</b></a> &nbsp;·&nbsp;
+  <a href="#-key-contributions"><b>Key Contributions</b></a> &nbsp;·&nbsp;
+  <a href="#-quick-start"><b>Quick Start</b></a> &nbsp;·&nbsp;
+  <a href="#-experiments"><b>Experiments</b></a> &nbsp;·&nbsp;
+  <a href="#-citation"><b>Citation</b></a>
+</p>
 
-## At A Glance
+</div>
+
+## 📌 At A Glance
 
 | Artifact review question | Entry point |
-| --- | --- |
-| Research question | How does rollout error accumulate in graph-valued world models over long horizons? |
-| Core method | The benchmark separates topology-induced error, dynamic-edge error, and multi-step rollout amplification. |
-| Included artifacts | Synthetic graph datasets, baseline models, rollout metrics, ablations, dynamic-edge studies, and figure scripts. |
-| Fast validation | `pytest` |
-| Paper-scale reproduction | P2-P6 graph-generation, baseline, dynamic-edge, scaling, and figure scripts. |
+| :-- | :-- |
+| **Research question** | How does rollout error accumulate in graph-valued world models over long horizons? |
+| **Core method** | The benchmark separates topology-induced error, dynamic-edge error, and multi-step rollout amplification. |
+| **Included artifacts** | Synthetic graph datasets, baseline models, rollout metrics, ablations, dynamic-edge studies, and figure scripts. |
+| **Fast validation** | `pytest` |
+| **Paper-scale reproduction** | P2-P6 graph-generation, baseline, dynamic-edge, scaling, and figure scripts. |
 
-## Overview
+## 📖 Overview
 
 World models are often used for planning by rolling learned dynamics forward.
 Many planning environments, however, are graphs of agents, tools, skills,
@@ -42,27 +52,27 @@ operator for dynamic-edge rollouts, and proposes **Error-Aware GWM**, which
 combines spectral regularization, rollout consistency, and critical-node
 weighting.
 
+<div align="center">
+
 [![Framework Overview](figures/fig_main.png)](figures/fig_main.pdf)
 
----
+</div>
 
-## Key Contributions
+## ✨ Key Contributions
 
 | Question | Takeaway |
-|----------|----------|
-| How does graph topology affect rollout error? | Error growth depends on topology, horizon, and learned dynamics, not just one-step prediction loss. |
-| What changes when edges are predicted? | Dynamic-edge rollouts activate node-edge cross-coupling and can amplify error far beyond fixed-edge rollouts. |
-| Can a model remain stable over long horizons? | Error-Aware GWM reduces long-horizon divergence while preserving prediction accuracy. |
-| Where are GWMs most useful? | GWMs are strongest for dynamic graph rollout and agent planning; specialized graph models remain strong on static or sparse prediction tasks. |
+| :-- | :-- |
+| **How does graph topology affect rollout error?** | Error growth depends on topology, horizon, and learned dynamics, not just one-step prediction loss. |
+| **What changes when edges are predicted?** | Dynamic-edge rollouts activate node-edge cross-coupling and can amplify error far beyond fixed-edge rollouts. |
+| **Can a model remain stable over long horizons?** | Error-Aware GWM reduces long-horizon divergence while preserving prediction accuracy. |
+| **Where are GWMs most useful?** | GWMs are strongest for dynamic graph rollout and agent planning; specialized graph models remain strong on static or sparse prediction tasks. |
 
----
-
-## Rollout Pipeline
+## 🧩 Rollout Pipeline
 
 The code supports both rollout regimes studied in the paper:
 
 | Regime | Description |
-|--------|-------------|
+| :-- | :-- |
 | **Fixed-Edge (FE)** | Node states evolve while graph structure is fixed. |
 | **Dynamic-Edge (DE)** | Both node states and edges are predicted at each step. |
 
@@ -71,12 +81,10 @@ error propagation. The experiments compare FE-trained and DE-trained models,
 measure rollout error and planning regret across horizons, and test whether
 Error-Aware GWM stabilizes long-horizon prediction.
 
----
-
-## Repository Structure
+## 📁 Repository Structure
 
 | Component | Location | Purpose |
-|-----------|----------|---------|
+| :-- | :-- | :-- |
 | Graph generators | `src/graph_generators/` | Synthetic topology generation and graph statistics. |
 | Simulators | `src/simulators/` | Dynamic graph, agent calling tree, and platform skill graph simulators. |
 | Baselines | `src/baselines/` | MLP, GCN, MPNN, GPS, action-node, and Error-Aware GWM variants. |
@@ -85,9 +93,7 @@ Error-Aware GWM stabilizes long-horizon prediction.
 | Figures | `figures/` | Main paper diagrams used in this README. |
 | Tests | `tests/` | Pytest checks for generators, simulators, metrics, and B6 patches. |
 
----
-
-## Installation
+## 💻 Installation
 
 ```bash
 git clone git@github.com:Hik289/graph_world_model_accumulative_error.git
@@ -101,9 +107,7 @@ pip install -r requirements.txt
 Python 3.11+ is recommended. CUDA is optional for small tests, but GPU training
 is recommended for the full benchmark suite.
 
----
-
-## Quick Start
+## 🚀 Quick Start
 
 Generate the synthetic graph datasets:
 
@@ -151,12 +155,10 @@ Generate figures:
 python scripts/gen_p2_figures.py --out_dir ./results/figures
 ```
 
----
-
-## Experiments
+## 🧪 Experiments
 
 | Phase | Focus | Script |
-|-------|-------|--------|
+| :-: | :-- | :-- |
 | P2 | Baseline training across graph topologies and seeds | `scripts/p2_run_all_baselines.py` |
 | P3 | Rollout error versus topology, horizon, and scaling | `scripts/p4_batch.py` |
 | P4 | Node, edge, bridge, and hub error injection | `scripts/p4_batch.py` |
@@ -170,9 +172,7 @@ Run the test suite after installation:
 pytest
 ```
 
----
-
-## Directory Tree
+## 🌳 Directory Tree
 
 ```text
 graph_world_model_accumulative_error/
@@ -191,20 +191,18 @@ graph_world_model_accumulative_error/
     `-- utils/
 ```
 
----
-
-## Artifact Notes
+## 📦 Artifact Notes
 
 Reproduction notes are in [docs/ARTIFACT.md](docs/ARTIFACT.md): environment files, smoke checks, data boundaries, and paper-scale entry points.
 
-## Reproducibility Notes
+## 🔁 Reproducibility Notes
 
 - **Release.** Source code, configuration files, and runnable entry points are tracked here.
 - **Runs.** Start with the smoke or quick-start commands before full grids; record commit hash, Python version, model/backend identifiers, seeds, and command-line arguments.
 - **Data.** Large datasets, benchmark downloads, generated outputs, and API keys are not tracked. Use the data/configuration notes above to recreate or point to local copies.
 - **Reporting.** Keep raw run folders fixed for paper-scale runs and regenerate tables or figures from logged artifacts with the listed scripts.
 
-## Citation
+## 📝 Citation
 
 If you use this code, please cite the paper:
 
@@ -220,7 +218,7 @@ If you use this code, please cite the paper:
 }
 ```
 
-## License
+## 📜 License
 
 Released under the [MIT License](LICENSE). Third-party datasets, libraries, and
 models used by the experiments are governed by their own licenses and terms.
